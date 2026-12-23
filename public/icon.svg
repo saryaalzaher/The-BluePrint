@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Blueprint">
+  <rect width="64" height="64" rx="14" fill="#071422"/>
+  <path d="M8 8h48v48H8z" fill="none" stroke="#3d7ea6" stroke-width="1.2" opacity=".55"/>
+  <path d="M8 20h48M8 32h48M8 44h48M20 8v48M32 8v48M44 8v48" stroke="#3d7ea6" stroke-width=".7" opacity=".35"/>
+  <path d="M16 42 L28 22 L36 34 L48 16" fill="none" stroke="#f0b429" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="16" r="3.2" fill="#f0b429"/>
+</svg>
