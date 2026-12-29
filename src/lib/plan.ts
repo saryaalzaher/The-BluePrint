@@ -11,6 +11,7 @@ export type Kind =
   | "rest";
 
 export type LiftCode = "L1" | "L2" | "L3" | "L1light" | "L2t" | "L3t" | "L1race" | "L2race";
+export type LiftPlanCode = LiftCode | "rest";
 
 export interface CoreAdd {
   tag: string;
@@ -98,32 +99,32 @@ export const RUNS: Record<number, RunSpec> = {
   0: { kind: "intervals", title: "Intervals · 400s with walk breaks", km: 8.8, wu: "2 km easy", main: "8 × (400 m run at about 5:50–6:05/km, 200 m walk)", cd: "2 km easy", note: "Your current session, kept as is to start." },
   2: { kind: "tempo", title: "Tempo · slower than marathon pace", km: 8, wu: "2 km easy", main: "4 km tempo at 6:30–6:40/km, comfortably hard", cd: "2 km easy" },
   4: { kind: "long", title: "Long easy run", km: 15, main: "15 km easy at 6:55–7:25/km, conversational", cd: "Walk 5 min, stretch" },
-  6: { kind: "intervals", title: "Intervals · 400s with jog recoveries", km: 8.6, wu: "2 km easy", main: "8 × (400 m at 5:45–5:55/km, 200 m easy jog)", cd: "2 km easy", note: "Swap the walk breaks for an easy jog." },
+  6: { kind: "intervals", title: "Intervals · 400s with jog recoveries", km: 8.6, wu: "2 km easy", main: "8 × (400 m at 4:45–5:00/km, 200 m easy jog)", cd: "2 km easy", note: "Swap the walk breaks for an easy jog. Hard but controlled, about 85–90% effort, not your 14 km/h max." },
   8: { kind: "tempo", title: "Tempo · at marathon pace", km: 9, wu: "2 km easy", main: "5 km at 6:25–6:35/km", cd: "2 km easy" },
   10: { kind: "long", title: "Long easy run", km: 17, main: "17 km easy at 6:55–7:25/km", cd: "Walk 5 min, stretch", note: "First long run to practise taking a gel." },
-  12: { kind: "intervals", title: "Intervals · 800 m repeats", km: 10.8, wu: "2 km easy + 4 × 100 m strides", main: "6 × (800 m at 5:40–5:50/km, 400 m easy jog)", cd: "2 km easy" },
+  12: { kind: "intervals", title: "Intervals · 800 m repeats", km: 10.8, wu: "2 km easy + 4 × 100 m strides", main: "6 × (800 m at 5:05–5:15/km, 400 m easy jog)", cd: "2 km easy" },
   14: { kind: "tempo", title: "Tempo · at marathon pace", km: 10, wu: "2 km easy", main: "6 km at 6:20–6:30/km", cd: "2 km easy" },
   16: { kind: "easy", title: "Easy run", km: 8, main: "8 km easy at 6:55–7:25/km + 4 × 100 m strides" },
   18: { kind: "long", title: "Long run with marathon-pace finish", km: 20, main: "17 km easy, then 3 km at 6:20–6:25/km", cd: "Walk 5 min" },
-  20: { kind: "intervals", title: "Intervals · lighter (cutback)", km: 7.4, wu: "2 km easy", main: "6 × (400 m at 5:40–5:50/km, 200 m easy jog)", cd: "2 km easy" },
+  20: { kind: "intervals", title: "Intervals · lighter (cutback)", km: 7.4, wu: "2 km easy", main: "6 × (400 m at 4:45–5:00/km, 200 m easy jog)", cd: "2 km easy" },
   22: { kind: "tempo", title: "Tempo · shorter (cutback)", km: 8, wu: "2 km easy", main: "4 km at 6:15–6:25/km", cd: "2 km easy" },
   24: { kind: "long", title: "Long easy run · cutback", km: 16, main: "16 km easy at 6:55–7:25/km", cd: "Walk 5 min" },
-  26: { kind: "intervals", title: "Intervals · 1 km repeats", km: 10.6, wu: "2 km easy + 4 × 100 m strides", main: "5 × (1 km at 5:35–5:45/km, 400 m easy jog)", cd: "2 km easy" },
+  26: { kind: "intervals", title: "Intervals · 1 km repeats", km: 10.6, wu: "2 km easy + 4 × 100 m strides", main: "5 × (1 km at 5:15–5:25/km, 400 m easy jog)", cd: "2 km easy" },
   28: { kind: "tempo", title: "Cruise intervals", km: 10.7, wu: "2 km easy", main: "3 × 2 km at 6:10–6:20/km, 400 m easy jog between", cd: "2 km easy" },
   30: { kind: "easy", title: "Easy run", km: 9, main: "9 km easy at 6:55–7:25/km + 4 × 100 m strides" },
   32: { kind: "long", title: "Long run with marathon pace", km: 23, main: "8 km easy, 6 km at 6:20–6:25/km, 9 km easy", cd: "Walk 5 min", note: "Gel every 35–40 min." },
-  34: { kind: "intervals", title: "Intervals · 800 m repeats", km: 10.8, wu: "2 km easy + 4 × 100 m strides", main: "6 × (800 m at 5:30–5:40/km, 400 m easy jog)", cd: "2 km easy" },
+  34: { kind: "intervals", title: "Intervals · 800 m repeats", km: 10.8, wu: "2 km easy + 4 × 100 m strides", main: "6 × (800 m at 5:00–5:10/km, 400 m easy jog)", cd: "2 km easy" },
   36: { kind: "tempo", title: "Tempo · faster than marathon pace", km: 11, wu: "2 km easy", main: "7 km at 6:05–6:15/km", cd: "2 km easy" },
   38: { kind: "long", title: "Long run with marathon pace", km: 26, main: "10 km easy, 8 km at 6:20–6:25/km, 8 km easy", cd: "Walk 5 min", note: "Gel every 35–40 min." },
-  40: { kind: "intervals", title: "Intervals · 1 km repeats", km: 10.6, wu: "2 km easy + 4 × 100 m strides", main: "5 × (1 km at 5:25–5:40/km, 400 m easy jog)", cd: "2 km easy" },
+  40: { kind: "intervals", title: "Intervals · 1 km repeats", km: 10.6, wu: "2 km easy + 4 × 100 m strides", main: "5 × (1 km at 5:10–5:20/km, 400 m easy jog)", cd: "2 km easy" },
   42: { kind: "tempo", title: "Tempo · faster than marathon pace", km: 12, wu: "2 km easy", main: "8 km at 5:55–6:10/km", cd: "2 km easy" },
   44: { kind: "easy", title: "Easy run", km: 10, main: "10 km easy at 6:55–7:25/km + 4 × 100 m strides" },
   46: { kind: "long", title: "Long run with marathon pace", km: 29, main: "10 km easy, 10 km at 6:20–6:25/km, 9 km easy", cd: "Walk 5 min", note: "Full race fueling rehearsal: same breakfast, gels every 35–40 min." },
-  48: { kind: "intervals", title: "Intervals · 1 km repeats", km: 9.2, wu: "2 km easy + 4 × 100 m strides", main: "4 × (1 km at 5:30–5:40/km, 400 m easy jog)", cd: "2 km easy" },
+  48: { kind: "intervals", title: "Intervals · 1 km repeats", km: 9.2, wu: "2 km easy + 4 × 100 m strides", main: "4 × (1 km at 5:10–5:25/km, 400 m easy jog)", cd: "2 km easy" },
   50: { kind: "mp", title: "Marathon-pace run", km: 10, wu: "2 km easy", main: "6 km at 6:20–6:25/km", cd: "2 km easy" },
   52: { kind: "long", title: "Peak long run · dress rehearsal", km: 32, main: "12 km easy, 12 km at 6:20–6:25/km, 8 km easy", cd: "Walk 5–10 min", note: "Wear your race shoes, eat your race breakfast, take gels every 35–40 min." },
   54: { kind: "easy", title: "Easy recovery run", km: 8, main: "8 km easy at 7:05–7:25/km" },
-  56: { kind: "intervals", title: "Intervals · 800 m repeats", km: 9.6, wu: "2 km easy + 4 × 100 m strides", main: "5 × (800 m at 5:30–5:40/km, 400 m easy jog)", cd: "2 km easy" },
+  56: { kind: "intervals", title: "Intervals · 800 m repeats", km: 9.6, wu: "2 km easy + 4 × 100 m strides", main: "5 × (800 m at 5:00–5:15/km, 400 m easy jog)", cd: "2 km easy" },
   58: { kind: "mp", title: "Marathon-pace run", km: 9, wu: "2 km easy", main: "5 km at 6:20–6:25/km", cd: "2 km easy" },
   60: { kind: "long", title: "Long run · taper begins", km: 24, main: "16 km easy, then 8 km at 6:20–6:25/km", cd: "Walk 5 min" },
   62: { kind: "easy", title: "Easy run + strides", km: 8, main: "8 km easy at 6:55–7:25/km + 6 × 100 m strides" },
@@ -164,17 +165,19 @@ export const L2_MAIN = "Ring Dips · Ring Pullups · Shoulder Raises / Rear Delt
 export const L3_MAIN = "SL Dumbbell Eccentric · Bulgarian Split Squats · SL Leg Extension · SL Dumbbell RDLs · Tibialis / Bent-Knee Calf Raises";
 export const L2_RINGS = "Ring Dips · Ring Pullups · Shoulder Raises / Rear Delts (skip Belt Squat and Safety Bar Front Squats)";
 
-export const LIFT_PLAN: Record<number, LiftCode> = {
-  1: "L2", 3: "L1", 5: "L3", 7: "L2", 9: "L1", 11: "L3", 13: "L2", 15: "L3", 17: "L1",
-  19: "L2", 21: "L3", 23: "L1", 25: "L2", 27: "L3", 29: "L2", 31: "L1", 33: "L3", 35: "L2",
-  37: "L1", 39: "L3", 41: "L2", 43: "L3", 45: "L1", 47: "L2", 49: "L3", 51: "L1", 53: "L1light",
-  55: "L2", 57: "L3", 59: "L1",
-  61: "L2t", 63: "L3t", 65: "L1", 67: "L2t",
+// Lift split per original lift day. L1 goes the day before every long run; full rest goes the day after every long run.
+// Calendar dates after Dec 28 are shifted forward one day in the DAYS builder.
+export const LIFT_PLAN: Record<number, LiftPlanCode> = {
+  1: "L2", 3: "L1", 5: "L3", 7: "L2", 9: "L1", 11: "rest", 13: "L2", 15: "L3", 17: "L1",
+  19: "rest", 21: "L2", 23: "L1", 25: "rest", 27: "L3", 29: "L2", 31: "L1", 33: "rest", 35: "L3",
+  37: "L1", 39: "rest", 41: "L2", 43: "L3", 45: "L1", 47: "rest", 49: "L2", 51: "L1", 53: "rest",
+  55: "L3", 57: "L2", 59: "L1",
+  61: "rest", 63: "L3t", 65: "L1", 67: "rest",
   69: "L1race", 71: "L2race",
 };
 
-function exercisesFor(code: LiftCode | undefined, i: number): string[] {
-  if (i === 73) return [];
+function exercisesFor(code: LiftPlanCode | undefined, i: number): string[] {
+  if (i === 73 || code === "rest") return [];
   if (code === "L1" || code === "L1light" || code === "L1race") return [...L1_EXERCISES];
   if (code === "L2" || code === "L2t") return [...L2_EXERCISES];
   if (code === "L3" || code === "L3t") return [...L3_EXERCISES];
@@ -193,6 +196,15 @@ function liftFor(i: number): RunSpec & { lift?: LiftCode } {
     };
   }
   const p = LIFT_PLAN[i];
+  if (p === "rest") {
+    return {
+      kind: "rest",
+      title: "Full rest · post-long-run recovery",
+      km: 0,
+      main: "Full rest. Optional easy walk, light mobility, or compression boots.",
+      note: "Scheduled recovery day after yesterday's long run so your legs absorb the mileage.",
+    };
+  }
   const next = RUNS[i + 1];
   const nextName = next
     ? next.kind === "long"
@@ -279,16 +291,32 @@ function liftFor(i: number): RunSpec & { lift?: LiftCode } {
 }
 
 export const CORE_MOVES_LIST = [
-  "GHD Reverse Crunch",
-  "Rotation Exercise",
-  "Lower Back Extension",
-  "Copenhagens",
   "Hip Airplanes",
-  "Front Hip Flexor Movement",
+  "GHD Crunch",
+  "GHD Reverse Crunch",
+  "GHD Lower Back Extension",
+  "45° Back Extension Side Bends",
+  "Rotation Exercise",
+  "Copenhagens",
+  "Front Hip Flexor Raises",
+];
+export const CORE_TARGETS = [
+  "hip stability",
+  "flexion",
+  "lower flexion",
+  "lower back",
+  "lateral flexion",
+  "rotation",
+  "adductors",
+  "hip flexors",
 ];
 export const CORE_MOVES =
-  "GHD Reverse Crunch · Rotation Exercise · Lower Back Extension · Copenhagens · Hip Airplanes · Front Hip Flexor Movement";
+  "Hip Airplanes (hip stability) · GHD Crunch (flexion) · GHD Reverse Crunch (lower flexion) · GHD Lower Back Extension (lower back) · 45° Back Extension Side Bends (lateral flexion) · Rotation Exercise (rotation) · Copenhagens (adductors) · Front Hip Flexor Raises (hip flexors)";
 export const MOBILITY_ONLY = "Gentle Hip Airplanes and light hip mobility only. Skip the full circuit.";
+
+export function coreMoveLabel(index: number): string {
+  return CORE_MOVES_LIST[index] + " (" + CORE_TARGETS[index] + ")";
+}
 
 export const CORE: Record<number, CoreAdd> = {
   0: { tag: "+ Core", text: "After your run: " + CORE_MOVES },
@@ -306,77 +334,96 @@ export const CORE: Record<number, CoreAdd> = {
     text:
       "At the end of L1: " +
       CORE_MOVES +
-      ". Keep Copenhagens and Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
+      ". Keep Copenhagens and GHD Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
   },
   9: {
     tag: "+ Core",
     text:
       "At the end of L1: " +
       CORE_MOVES +
-      ". Keep Copenhagens and Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
+      ". Keep Copenhagens and GHD Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
   },
   17: {
     tag: "+ Core",
     text:
       "At the end of L1: " +
       CORE_MOVES +
-      ". Keep Copenhagens and Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
+      ". Keep Copenhagens and GHD Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
   },
   23: {
     tag: "+ Core",
     text:
       "At the end of L1: " +
       CORE_MOVES +
-      ". Keep Copenhagens and Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
+      ". Keep Copenhagens and GHD Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
   },
   31: {
     tag: "+ Core",
     text:
       "At the end of L1: " +
       CORE_MOVES +
-      ". Keep Copenhagens and Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
+      ". Keep Copenhagens and GHD Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
   },
   37: {
     tag: "+ Core",
     text:
       "At the end of L1: " +
       CORE_MOVES +
-      ". Keep Copenhagens and Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
+      ". Keep Copenhagens and GHD Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
   },
   45: {
     tag: "+ Core",
     text:
       "At the end of L1: " +
       CORE_MOVES +
-      ". Keep Copenhagens and Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
+      ". Keep Copenhagens and GHD Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
   },
   51: {
     tag: "+ Core",
     text:
       "At the end of L1: " +
       CORE_MOVES +
-      ". Keep Copenhagens and Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
+      ". Keep Copenhagens and GHD Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
   },
   59: {
     tag: "+ Core",
     text:
       "At the end of L1: " +
       CORE_MOVES +
-      ". Keep Copenhagens and Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
+      ". Keep Copenhagens and GHD Lower Back Extensions moderate: 2 controlled sets, not to failure, so your adductors and lower back stay fresh for tomorrow's long run.",
   },
   65: { tag: "+ Core · easy", text: "At the end of L1, taper: " + CORE_MOVES + ". 1–2 easy sets, well shy of failure." },
   53: { tag: "Mobility", text: MOBILITY_ONLY + " Your legs are recovering from the 32 km peak run." },
   69: {
     tag: "Mobility",
-    text: "Race week: light Hip Airplanes and hip mobility only. No GHD Reverse Crunches, Copenhagens or Lower Back Extensions this week.",
+    text: "Race week: light Hip Airplanes and hip mobility only. No GHD Reverse Crunches, Copenhagens or GHD Lower Back Extensions this week.",
   },
 };
 
 export const DAYS: Day[] = (() => {
   const out: Day[] = [];
   for (let i = 0; i <= 75; i++) {
-    const spec = i >= 74 ? RUNS[i] : i % 2 === 0 ? RUNS[i] : liftFor(i);
-    const lift = i % 2 === 1 && i < 74 ? LIFT_PLAN[i] : undefined;
+    let spec: RunSpec & { lift?: LiftCode };
+    let core: CoreAdd | undefined;
+    let lift: LiftCode | undefined;
+    if (i === 6) {
+      spec = {
+        kind: "rest",
+        title: "Full rest · recovery",
+        km: 0,
+        main: "Full rest. Optional easy walk, light mobility, or compression boots.",
+        note: "Recovery day after stacking the 15 km long run and L3 legs. Schedule from Dec 28 onward shifted forward by 1 day.",
+      };
+    } else if (i >= 74) {
+      spec = RUNS[i];
+      core = CORE[i];
+    } else {
+      const src = i > 6 ? i - 1 : i;
+      spec = src % 2 === 0 ? RUNS[src] : liftFor(src);
+      core = CORE[src];
+      const planned = src % 2 === 1 ? LIFT_PLAN[src] : undefined;
+      lift = planned && planned !== "rest" ? planned : undefined;
+    }
     out.push({
       i,
       iso: isoOf(i),
@@ -389,7 +436,7 @@ export const DAYS: Day[] = (() => {
       main: spec.main,
       cd: spec.cd,
       note: spec.note,
-      core: CORE[i],
+      core,
       lift,
       exercises: exercisesFor(lift, i),
     });
@@ -399,16 +446,16 @@ export const DAYS: Day[] = (() => {
 
 export const WEEKS: WeekInfo[] = [
   { n: 1, range: "Dec 22–26", phase: "Base", focus: "Keep your current rhythm; long run 15 km" },
-  { n: 2, range: "Dec 27–Jan 2", phase: "Base", focus: "Jog recoveries replace walk breaks" },
-  { n: 3, range: "Jan 3–9", phase: "Build", focus: "800 m repeats; first marathon-pace finish" },
-  { n: 4, range: "Jan 10–16", phase: "Cutback", focus: "Lighter week to absorb the work", tag: "cutback" },
+  { n: 2, range: "Dec 27–Jan 2", phase: "Base", focus: "Full rest Mon Dec 28; jog recoveries replace walk breaks" },
+  { n: 3, range: "Jan 3–9", phase: "Build", focus: "Rest after the long run; 800 m repeats on Jan 4" },
+  { n: 4, range: "Jan 10–16", phase: "Build", focus: "20 km marathon-pace finish, then lighter cutback sessions" },
   { n: 5, range: "Jan 17–23", phase: "Build", focus: "1 km repeats; tempo moves faster than goal pace" },
   { n: 6, range: "Jan 24–30", phase: "Build", focus: "Long run 26 km with 8 km at marathon pace" },
-  { n: 7, range: "Jan 31–Feb 6", phase: "Peak volume", focus: "Biggest week; long run 29 km with full fueling rehearsal", tag: "peak" },
-  { n: 8, range: "Feb 7–13", phase: "Peak long run", focus: "32 km dress rehearsal on Fri, Feb 12" },
-  { n: 9, range: "Feb 14–20", phase: "Taper 1", focus: "Volume eases, intensity stays", tag: "taper" },
+  { n: 7, range: "Jan 31–Feb 6", phase: "Build", focus: "1 km repeats and faster tempo; long run moves to Feb 7" },
+  { n: 8, range: "Feb 7–13", phase: "Peak", focus: "Biggest week; 29 km on Feb 7 and 32 km dress rehearsal on Sat, Feb 13", tag: "peak" },
+  { n: 9, range: "Feb 14–20", phase: "Taper 1", focus: "Full rest after the 32 km run; volume eases, intensity stays", tag: "taper" },
   { n: 10, range: "Feb 21–27", phase: "Taper 2", focus: "Shorter runs; lifting goes light", tag: "taper" },
-  { n: 11, range: "Feb 28–Mar 7", phase: "Race week", focus: "Shakeout Thu, rest Fri and Sat, race Sun", tag: "race" },
+  { n: 11, range: "Feb 28–Mar 7", phase: "Race week", focus: "Shakeout Fri, rest Sat, race Sun", tag: "race" },
 ];
 
 export const KIND_LABEL: Record<Kind, string> = {
@@ -502,7 +549,7 @@ export function segmentsFor(day: Day): Segment[] {
       out.push({ id: "core-mob", group: "core", label: day.core.tag, detail: day.core.text });
     } else {
       CORE_MOVES_LIST.forEach((move, idx) => {
-        out.push({ id: "core-" + idx, group: "core", label: move, detail: "" });
+        out.push({ id: "core-" + idx, group: "core", label: move, detail: CORE_TARGETS[idx] });
       });
     }
   }
