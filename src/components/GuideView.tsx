@@ -1,6 +1,6 @@
 "use client";
 
-import { CORE_MOVES_LIST, L1_EXERCISES, L2_EXERCISES, L3_EXERCISES } from "@/lib/plan";
+import { CORE_MOVES_LIST, CORE_TARGETS, L1_EXERCISES, L2_EXERCISES, L3_EXERCISES } from "@/lib/plan";
 import { conv, dist } from "@/lib/units";
 import { useStore } from "./store";
 
@@ -37,10 +37,8 @@ export function GuideView() {
           </div>
           <div>
             <strong>Intervals</strong>
-            <span>
-              {conv("5:50–6:05/km", unit)} → {conv("5:25–5:45/km", unit)}
-            </span>
-            <em>{conv("Hard but repeatable; 400s grow into 800 m and 1 km reps", unit)}</em>
+            <span>{conv("4:45–5:25/km", unit)}</span>
+            <em>{conv("Hard but controlled (85–90% effort): 400s at 4:45–5:00, 800s at 5:00–5:15, 1 km reps at 5:10–5:25", unit)}</em>
           </div>
         </div>
         <p className="note">
@@ -85,24 +83,32 @@ export function GuideView() {
             <em>L1: no leg work, so your legs are fresh for the long run</em>
           </div>
           <div>
-            <strong>Other lift days, Dec 23–Feb 19</strong>
-            <em>L2 and L3 alternate</em>
+            <strong>Day after every long run</strong>
+            <em>Full rest · post-long-run recovery. Optional easy walk, light mobility, or compression boots. Exception: Fri, Jan 1 is rings only before the VO2 Max test.</em>
           </div>
           <div>
-            <strong>Sat, Feb 13, after the {dist(32, unit)} peak run</strong>
-            <em>Light L1 + mobility, no legs</em>
+            <strong>Other lift days, Dec 23–Feb 18</strong>
+            <em>L2 and L3 alternate, with a full rest day after each long run</em>
+          </div>
+          <div>
+            <strong>Wed, Dec 30–Sun, Jan 3 · VO2 Max week</strong>
+            <em>L1 on Dec 30, 17 km long run on Dec 31, rings only on Jan 1 before 5 PM, then full rest. DEXA at 5:00 PM and VO2 Max at 5:10 PM on Sun, Jan 3. The 9 km tempo is dropped.</em>
+          </div>
+          <div>
+            <strong>Sun, Feb 14, after the {dist(32, unit)} peak run</strong>
+            <em>Full rest. Gentle Hip Airplanes and mobility only.</em>
           </div>
           <div>
             <strong>Taper week, Feb 21–27</strong>
-            <em>L1 normal or light; L2 and L3 at 50–60% volume, stop 3–4 reps shy of failure, lighten heavy squats if legs feel heavy</em>
+            <em>Full rest after the Feb 21 long run; L3 at 50–60% volume on Feb 24; L1 on Feb 26</em>
           </div>
           <div>
-            <strong>Race week, Mar 1 and Mar 3</strong>
+            <strong>Race week, Mar 2 and Mar 4</strong>
             <em>Light L1, then L2 upper rings only; optional light tibialis / calf activation</em>
           </div>
           <div>
             <strong>Fri, Mar 5 and Sat, Mar 6</strong>
-            <em>Full rest and light mobility, no lifting</em>
+            <em>Shakeout run Friday; full rest Saturday, no lifting</em>
           </div>
         </div>
         <p>
@@ -113,30 +119,32 @@ export function GuideView() {
         <h3>Core & Hip Stability</h3>
         <p className="muted">Twice a week: once after a run, once at the end of L1. Never before a run.</p>
         <ol className="core-list">
-          {CORE_MOVES_LIST.map((move) => (
-            <li key={move}>{move}</li>
+          {CORE_MOVES_LIST.map((move, index) => (
+            <li key={move}>
+              {move} <span className="muted">({CORE_TARGETS[index]})</span>
+            </li>
           ))}
         </ol>
         <div className="guide-table">
           <div>
             <strong>After one tempo or intervals run each week</strong>
-            <em>Full circuit, post-run: Dec 22, Dec 28, Jan 3, Jan 11, Jan 17, Jan 25, Jan 31, Feb 8, Feb 16</em>
+            <em>Full circuit, post-run: Dec 22, Dec 29, Jan 4, Jan 12, Jan 18, Jan 26, Feb 1, Feb 9, Feb 17</em>
           </div>
           <div>
             <strong>End of each L1 day, before a long run</strong>
-            <em>Full circuit; Copenhagens and Lower Back Extensions moderate, 2 controlled sets, not to failure</em>
+            <em>Full circuit; Copenhagens and GHD Lower Back Extensions moderate, 2 controlled sets, not to failure</em>
           </div>
           <div>
-            <strong>Sat, Feb 13, after the {dist(32, unit)} peak run</strong>
-            <em>Gentle Hip Airplanes and mobility only</em>
+            <strong>Sun, Feb 14, after the {dist(32, unit)} peak run</strong>
+            <em>Full rest day</em>
           </div>
           <div>
             <strong>Taper week, Feb 21–27</strong>
-            <em>1–2 easy sets, well shy of failure (Feb 24 post-run, Feb 25 end of L1)</em>
+            <em>1–2 easy sets, well shy of failure (Feb 25 post-run, Feb 26 end of L1)</em>
           </div>
           <div>
-            <strong>Race week, Mon, Mar 1</strong>
-            <em>Light Hip Airplanes and mobility only; no GHD Reverse Crunches, Copenhagens or Lower Back Extensions</em>
+            <strong>Race week, Tue, Mar 2</strong>
+            <em>Light Hip Airplanes and mobility only; no GHD Reverse Crunches, Copenhagens or GHD Lower Back Extensions</em>
           </div>
         </div>
       </section>
@@ -223,11 +231,11 @@ export function GuideView() {
         <h3>Fueling and hydration</h3>
         <div className="guide-table">
           <div>
-            <strong>Long runs from Jan 1</strong>
+            <strong>Long runs from Dec 31</strong>
             <em>{conv("Practise a gel; from 23 km on, take one every 35–40 min (about 30–60 g carbs per hour)", unit)}</em>
           </div>
           <div>
-            <strong>Dress rehearsal, Feb 12</strong>
+            <strong>Dress rehearsal, Feb 13</strong>
             <em>Same breakfast, same gels, same timing as race day</em>
           </div>
           <div>

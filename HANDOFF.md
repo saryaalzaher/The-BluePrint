@@ -85,7 +85,8 @@ Each `Day` has `i`, `iso`, `label`, `week` (1–11), `kind`, `title`, `km`, `mai
 
 - Runs: intervals, tempo, easy, marathon pace, long, race. Distances are stored in kilometres.
 - Lifts: `L1` upper, `L2` rings plus bilateral legs, `L3` unilateral legs and runner prehab, plus light, taper, and race-week variants.
-- Core: `CORE_MOVES_LIST` is the six-move circuit. The Today view shows those titles only. A `Mobility` core tag does not add the full core muscle set.
-- `WEEKS` records base, build, cutback, peak, taper, and race week. Peak long run is 32 km on Fri Feb 12. Race week ends with rest on Mar 5–6 and the race on Mar 7.
+- Core: `CORE_MOVES_LIST` is the eight-move circuit. The Today view shows those titles, with the target as light secondary text. A `Mobility` core tag does not add the full core muscle set.
+- Mon Dec 28 is a full rest day, and every later workout moves forward one day. The day after each long run is full rest. Peak long run is 32 km on Sat Feb 13. Race week is shakeout Fri Mar 5, rest Sat Mar 6, and the race Sun Mar 7.
+- VO2 Max week: L1 on Wed Dec 30, 17 km long run on Thu Dec 31, rings-only L2 on Fri Jan 1 before 5 PM, full rest Sat Jan 2, and DEXA plus VO2 Max on Sun Jan 3. The 9 km tempo that week is dropped. Mon Jan 4 onward is unchanged.
 
 Keep plan dates, distances, lift assignments, and the core circuit intact unless the training plan itself changes. `npm run verify-plan` checks the 76-day structure.

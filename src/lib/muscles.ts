@@ -63,7 +63,7 @@ export function musclesFor(day: Day): MusclePlan {
 
   const muscles: MuscleId[] = [];
   if (day.lift === "L1" || day.lift === "L1light" || day.lift === "L1race") muscles.push(...L1);
-  else if (day.lift === "L2race") muscles.push(...L2_RINGS);
+  else if (day.lift === "L2race" || day.lift === "L2pre") muscles.push(...L2_RINGS);
   else if (day.lift === "L2" || day.lift === "L2t") muscles.push(...L2);
   else if (day.lift === "L3" || day.lift === "L3t") muscles.push(...L3);
   else if (isRun(day)) muscles.push(...RUN);

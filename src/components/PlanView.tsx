@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CORE_MOVES_LIST, DAYS, KIND_LABEL, TOTAL_KM, WEEKS, isLift, isRun, type Day } from "@/lib/plan";
+import { CORE_MOVES_LIST, DAYS, KIND_LABEL, TOTAL_KM, WEEKS, coreMoveLabel, isLift, isRun, type Day } from "@/lib/plan";
 import { conv, dist, distValue, fmtNum } from "@/lib/units";
 import { plannedCompletedKm, useStore } from "./store";
 
@@ -45,7 +45,7 @@ export function PlanView() {
             const planned = mileage.planned[k];
             const completed = mileage.completed[k];
             return (
-              <div key={w.n} className={`bar-col ${w.tag ?? ""} ${w.n === 8 ? "peak-long" : ""}`}>
+              <div key={w.n} className={`bar-col ${w.tag ?? ""}`}>
                 <div className="bars">
                   <span className="bar planned" style={{ height: `${(planned / maxKm) * 100}%` }} title={`Planned ${dist(planned, unit)}`} />
                   <span className="bar done" style={{ height: `${(completed / maxKm) * 100}%` }} title={`Completed ${dist(completed, unit)}`} />
@@ -53,7 +53,7 @@ export function PlanView() {
                 <strong>{fmtNum(distValue(planned, unit))}</strong>
                 <span>W{w.n}</span>
                 <em>
-                  {w.tag === "peak" ? "peak" : w.n === 8 ? "long" : w.tag ?? ""}
+                  {w.tag === "peak" ? "peak" : w.tag ?? ""}
                 </em>
               </div>
             );
@@ -66,7 +66,7 @@ export function PlanView() {
           <span>
             <i className="swatch done" /> Completed
           </span>
-          <span>Cutback W4 · Peak W7 · {dist(32, unit)} Fri Feb 12 · Taper W9–10 · Race week</span>
+          <span>Peak W8 · {dist(32, unit)} Sat Feb 13 · Taper W9–10 · Race week</span>
         </div>
         <div className="week-table">
           {WEEKS.map((w, k) => (
@@ -156,7 +156,7 @@ export function PlanView() {
                         {d.note ? <p className="muted">{conv(d.note, unit)}</p> : null}
                         {d.core ? (
                           <p className="core-cue">
-                            {d.core.tag === "Mobility" ? "Mobility" : CORE_MOVES_LIST.join(" · ")}
+                            {d.core.tag === "Mobility" ? "Mobility" : CORE_MOVES_LIST.map((_, index) => coreMoveLabel(index)).join(" · ")}
                           </p>
                         ) : null}
                       </div>
