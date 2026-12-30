@@ -84,11 +84,15 @@ export function GuideView() {
           </div>
           <div>
             <strong>Day after every long run</strong>
-            <em>Full rest · post-long-run recovery. Optional easy walk, light mobility, or compression boots.</em>
+            <em>Full rest · post-long-run recovery. Optional easy walk, light mobility, or compression boots. Exception: Fri, Jan 1 is rings only before the VO2 Max test.</em>
           </div>
           <div>
             <strong>Other lift days, Dec 23–Feb 18</strong>
             <em>L2 and L3 alternate, with a full rest day after each long run</em>
+          </div>
+          <div>
+            <strong>Wed, Dec 30–Sun, Jan 3 · VO2 Max week</strong>
+            <em>L1 on Dec 30, 17 km long run on Dec 31, rings only on Jan 1 before 5 PM, then full rest. DEXA at 5:00 PM and VO2 Max at 5:10 PM on Sun, Jan 3. The 9 km tempo is dropped.</em>
           </div>
           <div>
             <strong>Sun, Feb 14, after the {dist(32, unit)} peak run</strong>
@@ -227,7 +231,7 @@ export function GuideView() {
         <h3>Fueling and hydration</h3>
         <div className="guide-table">
           <div>
-            <strong>Long runs from Jan 2</strong>
+            <strong>Long runs from Dec 31</strong>
             <em>{conv("Practise a gel; from 23 km on, take one every 35–40 min (about 30–60 g carbs per hour)", unit)}</em>
           </div>
           <div>

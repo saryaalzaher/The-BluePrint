@@ -13,10 +13,15 @@ check(DAYS[75].label === "Sun, Mar 7", `race label ${DAYS[75].label}`);
 
 check(DAYS[6].iso === "2026-12-28" && DAYS[6].kind === "rest" && DAYS[6].title === "Full rest · recovery", "Dec 28 full rest");
 check(DAYS[7].iso === "2026-12-29" && DAYS[7].main.includes("4:45–5:00/km") && DAYS[7].core?.tag === "+ Core", "Dec 29 400s");
-check(DAYS[8].lift === "L2", "Dec 30 L2");
-check(DAYS[11].iso === "2027-01-02" && DAYS[11].km === 17, "Jan 2 long run");
-check(DAYS[12].kind === "rest" && DAYS[12].title.includes("post-long-run"), "Jan 3 post-long-run rest");
-check(DAYS[13].iso === "2027-01-04" && DAYS[13].main.includes("5:05–5:15/km"), "Jan 4 800s");
+check(DAYS[5].iso === "2026-12-27" && DAYS[5].note === "Tomorrow is a rest day.", `Dec 27 note ${DAYS[5].note}`);
+check(DAYS[8].iso === "2026-12-30" && DAYS[8].lift === "L1" && DAYS[8].core?.tag === "+ Core" && DAYS[8].note?.includes("long run"), "Dec 30 L1 + core");
+check(DAYS[9].iso === "2026-12-31" && DAYS[9].km === 17 && DAYS[9].kind === "long" && DAYS[9].note?.includes("VO2 Max") && DAYS[9].note?.includes("9 km tempo"), "Dec 31 long run");
+check(DAYS[10].iso === "2027-01-01" && DAYS[10].title === "L2 · Upper Rings only (pre-VO2 Max)" && DAYS[10].exercises.join(", ") === "Ring Dips, Ring Pullups, Shoulder Raises / Rear Delts" && DAYS[10].note?.includes("5 PM"), "Jan 1 rings only");
+check(DAYS[11].iso === "2027-01-02" && DAYS[11].title === "Full rest · pre-VO2 Max" && DAYS[11].kind === "rest", "Jan 2 pre-VO2 rest");
+check(DAYS[12].iso === "2027-01-03" && DAYS[12].title === "Rest · DEXA + VO2 Max test" && DAYS[12].main.includes("5:00 PM") && DAYS[12].main.includes("5:10 PM"), "Jan 3 DEXA and VO2");
+check(DAYS[13].iso === "2027-01-04" && DAYS[13].main.includes("5:05–5:15/km") && DAYS[13].core?.tag === "+ Core", "Jan 4 800s");
+check(!DAYS.some((d) => d.i >= 6 && d.i <= 12 && d.main.includes("5 km at 6:25")), "9 km tempo dropped");
+check(Math.abs(WEEK_KM[1] - 25.6) < 1e-9, `week 2 km ${WEEK_KM[1]}`);
 
 check(DAYS[53].iso === "2027-02-13" && DAYS[53].km === 32, "32 km peak long run on Feb 13");
 check(DAYS[54].kind === "rest" && DAYS[54].core?.tag === "Mobility", "Feb 14 rest after peak run");

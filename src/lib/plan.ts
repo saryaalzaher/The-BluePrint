@@ -10,7 +10,7 @@ export type Kind =
   | "light"
   | "rest";
 
-export type LiftCode = "L1" | "L2" | "L3" | "L1light" | "L2t" | "L3t" | "L1race" | "L2race";
+export type LiftCode = "L1" | "L2" | "L3" | "L1light" | "L2t" | "L3t" | "L1race" | "L2race" | "L2pre";
 export type LiftPlanCode = LiftCode | "rest";
 
 export interface CoreAdd {
@@ -181,7 +181,7 @@ function exercisesFor(code: LiftPlanCode | undefined, i: number): string[] {
   if (code === "L1" || code === "L1light" || code === "L1race") return [...L1_EXERCISES];
   if (code === "L2" || code === "L2t") return [...L2_EXERCISES];
   if (code === "L3" || code === "L3t") return [...L3_EXERCISES];
-  if (code === "L2race") return [...L2_RACE_EXERCISES];
+  if (code === "L2race" || code === "L2pre") return [...L2_RACE_EXERCISES];
   return [];
 }
 
@@ -424,7 +424,7 @@ export const DAYS: Day[] = (() => {
       const planned = src % 2 === 1 ? LIFT_PLAN[src] : undefined;
       lift = planned && planned !== "rest" ? planned : undefined;
     }
-    out.push({
+    const day: Day = {
       i,
       iso: isoOf(i),
       label: labelOf(i),
@@ -439,15 +439,117 @@ export const DAYS: Day[] = (() => {
       core,
       lift,
       exercises: exercisesFor(lift, i),
-    });
+    };
+    out.push(applyVo2Week(day));
   }
-  return out;
+  return out.map((day, idx) => refreshTomorrowNote(day, out[idx + 1]));
 })();
+
+function tomorrowPhrase(next: Day): string {
+  if (next.kind === "rest") return "a rest day";
+  if (next.kind === "long") return "a long run";
+  if (next.kind === "intervals") return "an intervals session";
+  if (next.kind === "easy") return "an easy run";
+  if (next.kind === "tempo") return "a tempo run";
+  if (next.kind === "mp") return "a marathon-pace run";
+  return "a run";
+}
+
+function refreshTomorrowNote(day: Day, next: Day | undefined): Day {
+  if (!next || !day.note || !day.note.includes("Tomorrow is")) return day;
+  const phrase = tomorrowPhrase(next);
+  if (day.lift === "L1") {
+    const lead = phrase.replace(/^an? /, "");
+    return { ...day, note: day.note.replace(/Tomorrow is your [^,]+/, "Tomorrow is your " + lead) };
+  }
+  return { ...day, note: day.note.replace(/Tomorrow is an? [^.]+/, "Tomorrow is " + phrase) };
+}
+
+function applyVo2Week(day: Day): Day {
+  if (day.i === 8) {
+    const lift = liftFor(9);
+    return {
+      ...day,
+      kind: lift.kind,
+      title: lift.title,
+      km: 0,
+      wu: undefined,
+      main: lift.main,
+      cd: undefined,
+      note: "Tomorrow is your long run, so legs stay fresh.",
+      core: CORE[9],
+      lift: "L1",
+      exercises: [...L1_EXERCISES],
+    };
+  }
+  if (day.i === 9) {
+    const longRun = RUNS[10];
+    return {
+      ...day,
+      kind: longRun.kind,
+      title: longRun.title,
+      km: longRun.km,
+      wu: longRun.wu,
+      main: longRun.main,
+      cd: longRun.cd,
+      note: "Moved up from Sat, Jan 2 for the VO2 Max test. This week's 9 km tempo is dropped, since the test is the hard effort. First long run to practise taking a gel.",
+      core: undefined,
+      lift: undefined,
+      exercises: [],
+    };
+  }
+  if (day.i === 10) {
+    return {
+      ...day,
+      kind: "light",
+      title: "L2 · Upper Rings only (pre-VO2 Max)",
+      km: 0,
+      wu: undefined,
+      main: L2_RINGS,
+      cd: undefined,
+      note: "Finish before 5 PM. Skip Belt Squat and Safety Bar Front Squats.",
+      core: undefined,
+      lift: "L2pre",
+      exercises: [...L2_RACE_EXERCISES],
+    };
+  }
+  if (day.i === 11) {
+    return {
+      ...day,
+      kind: "rest",
+      title: "Full rest · pre-VO2 Max",
+      km: 0,
+      wu: undefined,
+      main: "Full rest. No strenuous exercise before Sunday's DEXA scan and VO2 Max test.",
+      cd: undefined,
+      note: "Keep the 48 hours before the test easy.",
+      core: undefined,
+      lift: undefined,
+      exercises: [],
+    };
+  }
+  if (day.i === 12) {
+    return {
+      ...day,
+      kind: "rest",
+      title: "Rest · DEXA + VO2 Max test",
+      km: 0,
+      wu: undefined,
+      main: "No other training. BodyStats DEXA at 5:00 PM, VO2 Max at 5:10 PM, 100 Western Battery Rd, Toronto.",
+      cd: undefined,
+      note: "Avoid strenuous exercise for the 48 hours before the tests.",
+      core: undefined,
+      lift: undefined,
+      exercises: [],
+    };
+  }
+  return day;
+}
 
 export const WEEKS: WeekInfo[] = [
   { n: 1, range: "Dec 22–26", phase: "Base", focus: "Keep your current rhythm; long run 15 km" },
-  { n: 2, range: "Dec 27–Jan 2", phase: "Base", focus: "Full rest Mon Dec 28; jog recoveries replace walk breaks" },
-  { n: 3, range: "Jan 3–9", phase: "Build", focus: "Rest after the long run; 800 m repeats on Jan 4" },
+  { n: 2, range: "Dec 27–Jan 2", phase: "Base", focus: "Long run moved to Thu Dec 31; tempo dropped for the VO2 Max test" },
+  { n: 3, range: "Jan 3–9", phase: "Build", focus: "DEXA and VO2 Max on Jan 3; 800 m repeats on Jan 4" },
   { n: 4, range: "Jan 10–16", phase: "Build", focus: "20 km marathon-pace finish, then lighter cutback sessions" },
   { n: 5, range: "Jan 17–23", phase: "Build", focus: "1 km repeats; tempo moves faster than goal pace" },
   { n: 6, range: "Jan 24–30", phase: "Build", focus: "Long run 26 km with 8 km at marathon pace" },
@@ -531,7 +633,7 @@ export function segmentsFor(day: Day): Segment[] {
     day.exercises.forEach((ex, idx) => {
       out.push({ id: "ex-" + idx, group: "lift", label: ex, detail: day.lift === "L1light" || day.lift === "L1race" || day.lift === "L2race" ? "Light loads" : "Log sets, reps, and load" });
     });
-    if (day.lift === "L2race") {
+    if (day.lift === "L2race" || day.lift === "L2pre") {
       out.push({ id: "skip-legs", group: "lift", label: "Skipped lower body", detail: "Skip Belt Squat and Safety Bar Front Squats" });
     }
     if (day.lift === "L1race" || day.lift === "L2race") {
